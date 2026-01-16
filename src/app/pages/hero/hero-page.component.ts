@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -7,21 +7,21 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './hero-page.component.html'
 })
 export class HeroPageComponent {
-  name = 'Ironman';
-  age = 45;
+  name = signal('Ironman');
+  age = signal(45);
   getHeroDescription() {
     return `${ this.name } - ${ this.age }`;
   }
   changeHero() {
-    this.name = 'Spiderman';
-    this.age = 22;
+    this.name.set('Spiderman');
+    this.age.set(22);
   }
   resetForm() {
-    this.name = 'Ironman';
-    this.age = 45;
+    this.name.set('Ironman');
+    this.age.set(45);
   }
   changeAge() {
-    this.age = 60;
+    this.age.set(60);
   }
 
 }
