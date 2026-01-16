@@ -10,7 +10,7 @@ export class HeroPageComponent {
   name = signal('Ironman');
   age = signal(45);
   getHeroDescription() {
-    return `${ this.name } - ${ this.age }`;
+    return this.name() + - + this.age();
   }
   changeHero() {
     this.name.set('Spiderman');
